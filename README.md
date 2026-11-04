@@ -36,6 +36,11 @@ The guidance evolves as you try, check and learn. Maintain results in place inst
 of accumulating session reports. Use the [coaching prompt](docs/workflow.md#learn-by-checking)
 to understand a choice and verify it yourself.
 
+Keep a small set of named tasks: resume a continuing outcome, update its existing
+work home and archive its conversation after accepted closeout. The
+[task lifecycle](docs/workflow.md#task-continuity-and-closeout) explains the
+person's decisions, the agent's housekeeping and the selected tool's controls.
+
 ### Why use the command line?
 
 A **CLI** (command-line interface) runs in a terminal and accepts chat prompts.

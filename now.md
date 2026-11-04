@@ -1,5 +1,10 @@
 # Template work queue
 
+The v2 workflow draft adds outcome-based task continuity, a small project working
+set and native closeout to the existing one-CLI path. The draft is local; beginner,
+other-client and device acceptance below remain required. This is not a published
+release or proof that a policy limit is enforced by every client.
+
 ## Next
 
 - [ ] Have a beginner follow [QUICK-SETUP](QUICK-SETUP.md), including privacy
@@ -8,6 +13,10 @@
       the working folder and list files themselves. Verify root and child
       instruction loading; note the CLI version and first step needing help.
       If configuration is edited, verify syntax and client startup.
+- [ ] Have that learner resume a continuing task, explain its next action and
+      archive/restore it once. Check that a new day does not create another task,
+      a new outcome gets a separate assignment, and read-only context changes no
+      task state. Use the selected CLI's native controls and record actual limits.
 - [ ] Separately try the optional second-agent path with the same tool and with
       a different CLI. Verify shared file access and explicit task boundaries.
 - [ ] Try one example's learner checkpoint: the person explains a decision and

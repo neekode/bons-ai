@@ -32,6 +32,14 @@ Git operations in one checkout. Use sequential review or isolated worktrees when
 needed. Do not assume separate sessions share context. See the
 [workflow reference](docs/workflow.md) for coordination and session requests.
 
+Reuse a saved conversation while its outcome continues. Check the project's
+working tasks before creating another; start with one and agree a small limit
+before parallel work. Give tasks outcome-based names and keep their next action
+in the existing work home. Read-only requests inspect task state without changing
+it. Authorized closeout reconciles the handoff and owned background work before
+native archival; permanent transcript deletion needs separate scope. An ended
+response, idle runtime or closed terminal is not proof of completed scope.
+
 ## Keep the workspace lean
 
 Reuse the existing README, queue or product plan. Next / Backlog / Waiting is an

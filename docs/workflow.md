@@ -8,7 +8,7 @@ Read the root [agreement](../AGENTS.md) and selected project instructions first.
 
 | Request    | Meaning                                                                                            |
 | ---------- | -------------------------------------------------------------------------------------------------- |
-| `context`  | Inspect current guidance and work; explain the objective, progress and next action.                |
+| `context`  | Inspect current guidance, continuing task and work; explain the objective, progress and next action. |
 | `status`   | Give a brief snapshot and one next action.                                                         |
 | `discover` | Research existing capabilities and propose a suitable approach. No installation.                   |
 | `check`    | Review requirements and evidence using permitted read-only checks. Report findings.                |
@@ -61,6 +61,38 @@ Use the project README or existing queue for durable progress and the next step.
 Update that home when useful; do not create a report for every session. A newcomer
 resumes by reading shared rules, local guidance and current work, then checking
 fresh state rather than trusting a previous agent's claims.
+
+### Task continuity and closeout
+
+A conversation holds working context; the project's existing work home holds
+the authoritative outcome, next action and acceptance. Resume the same task on
+another day while its objective continues. Start a separate named task when the
+outcome changes. Use the selected tool's compaction feature for long continuing
+context rather than creating a replacement merely because a chat is long.
+
+Agree a small working set per project. One task is the beginner default; three
+unarchived working tasks is a useful starting limit, with up to five for explicitly
+separated parallel work. Waiting and unloaded primary tasks still occupy that
+working set. Duplicate terminal views and automatic safety reviews do not.
+Subdirectories and worktrees do not create extra project allowances. These are
+workflow limits unless the selected client demonstrably enforces them.
+
+| Disposition | What to retain and do |
+| --- | --- |
+| Continue or pause briefly | Keep the same task and a clear next action; exit its client normally if needed |
+| Long wait | Record the dependency and resumption condition in the existing owner, then archive when closeout is authorized |
+| Complete | Verify the selected outcome, reconcile useful results, release only finished/cancelled owned background work and archive after the final handoff |
+
+The person chooses priorities and accepts human results. The agent finds the
+continuing scope, maintains its owner and prepares native closeout. Read-only
+`context` and `status` do not rename, resume or archive tasks. A completed turn
+does not prove the objective is complete; archiving does not prove processes
+stopped. Confirm native behavior, including descendant handling and restoration,
+before a bulk reset. Keep historical transcripts with their tool rather than
+exporting duplicate session reports. Deletion and publication keep separate scope.
+
+For a selected Codex installation, see [native task controls](tools.md#continue-and-close-a-codex-task).
+For another CLI, verify its equivalent behavior rather than assuming Codex syntax.
 
 ## Add your projects
 

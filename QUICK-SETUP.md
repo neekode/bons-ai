@@ -84,8 +84,12 @@ Check its file-reading activity where available. For future sessions, configure
 - [Automation](examples/automation/README.md): research cross-ecosystem control.
 
 Use its starting prompt. Complete one small task, review changes, explain one
-decision and repeat one check yourself. Ask for `context` to resume later;
-see the other [session requests](docs/workflow.md#session-requests).
+decision and repeat one check yourself. Next time, resume the same saved
+conversation for a continuing outcome, then ask for `context`; opening a new
+conversation does not restore the old one. When the scope is accepted or handed
+off, have the agent prepare native closeout. Try archive and restore once with
+your selected tool. See [task continuity](docs/workflow.md#task-continuity-and-closeout)
+and the other [session requests](docs/workflow.md#session-requests).
 
 ## Optional: add another agent
 
