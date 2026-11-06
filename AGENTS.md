@@ -32,13 +32,14 @@ Git operations in one checkout. Use sequential review or isolated worktrees when
 needed. Do not assume separate sessions share context. See the
 [workflow reference](docs/workflow.md) for coordination and session requests.
 
-Reuse a saved conversation while its outcome continues. Check the project's
-working tasks before creating another; start with one and agree a small limit
-before parallel work. Give tasks outcome-based names and keep their next action
-in the existing work home. Read-only requests inspect task state without changing
-it. Authorized closeout reconciles the handoff and owned background work before
-native archival; permanent transcript deletion needs separate scope. An ended
-response, idle runtime or closed terminal is not proof of completed scope.
+Resume a saved task while its outcome continues. Match project and outcome before
+creating another; offer a choice for ambiguity and report incomplete inventories
+as unknown. Start with one and agree a small parallel limit. On resume, check the
+checkout, changed files, scope and effective tools. Name tasks by outcome and keep
+next actions in the existing work home. Read-only requests do not rename, resume,
+message or archive tasks. Authorized closeout reconciles the handoff and owned
+background work before native archival; transcript deletion needs separate scope.
+A finished response, idle runtime or closed terminal does not prove scope completion.
 
 ## Keep the workspace lean
 

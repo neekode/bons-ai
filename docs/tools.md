@@ -36,34 +36,43 @@ dependencies blindly. For a blocked npm-installed PowerShell launcher, use its
 
 ## Continue and close a Codex task
 
-Use these only when Codex is the selected CLI. From the chosen project directory,
-`codex.cmd resume` opens its saved-task picker; `codex.cmd agents` opens the shared
-command center. Use `resume --all` deliberately for a moved/historical task and
-select the current checkout explicitly. A saved old path is not a setup command.
+From the chosen project directory, `codex.cmd resume` opens its saved-task picker;
+`codex.cmd agents` opens the shared controller. Select by
+[project and outcome](workflow.md#task-continuity-and-closeout), or use
+`codex.cmd resume <id>` for a known task. `resume --last` chooses the most recent
+task in the current directory. For a moved task, use `resume --all` and confirm
+the current checkout. If saved and current directories differ, Codex can ask which
+to use; explicit `-C <directory>` takes precedence.
 
-Inside a task, `/rename` gives it a recognizable outcome name, `/compact` shortens
-long context and `/ps` shows its background work. `/quit` exits the client;
-the saved task remains available. After the final handoff, `/archive` keeps its
-transcript while removing it from the normal working list. It stops a running
-turn, so finish the handoff first. Restore with `codex.cmd unarchive <id>` and
-resume again. Use exact IDs for repeated names. See
+Inside a task, `/rename` names the outcome, `/compact` shortens long context and
+`/ps` shows background work. `/quit` exits the client while preserving the saved
+task. After the final handoff, `/archive` retains history and removes the task from
+the working list; it stops a running turn. Restore with `codex.cmd unarchive <id>`,
+then resume. Use exact IDs for repeated names. See
 [official CLI controls](https://learn.chatgpt.com/docs/developer-commands).
 
-Archive can include spawned children. Verify the actual family after restore
-too: an installed CLI 0.166.0 check restored legacy child logs with their parent,
-despite the native tool describing selected-task-only restoration. Its
-metadata-only listing omitted those children. An absent entry therefore does
-not prove deletion or continued archival. Collect useful child results into the
-project's work home before closeout and review restored scope before reuse.
-See the [native thread contract](https://learn.chatgpt.com/docs/app-server#threads).
+Check the whole task family after archive and restore; metadata-only listings can
+omit legacy child logs. Reconcile useful child results before closeout. Preserve
+the shared runtime and release only finished or cancelled owned background work.
+Report any remaining native confirmation instead of claiming closure.
 
-The client may require a native confirmation or lack a safe self-close boundary.
-Report that last action instead of claiming closure. The documented
-[subagent limit](https://learn.chatgpt.com/docs/agent-configuration/subagents#global-settings)
-controls spawned agents, not the project's primary-task allowance. Profiles
-select configuration/tools, not pending scope; check the effective tools after
-resuming specialist work. Keep credentials, runtime paths and device preferences
-in their existing private owners. No extra service or idle-kill hook is required.
+[Subagent limits](https://learn.chatgpt.com/docs/agent-configuration/subagents#global-settings)
+control spawned agents. Profiles select tools/configuration. Neither enforces the
+primary-task allowance; verify effective tools after resume and keep credentials
+and runtime paths in their private owners.
+
+### Optional IDE starters and task lookup
+
+One starter per selected project can open its resume picker in that directory; an
+optional workspace starter opens the shared controller. Directory selection and
+permissions are separate. Reusing a task can open another view; focusing an existing
+terminal needs editor support.
+
+Automatic matching remains a proposal; this template ships no selector or enforced
+task cap. Future automation should reuse the native manager's IDs and history and
+follow the [lookup rules](workflow.md#task-continuity-and-closeout).
+Codex's [thread listing](https://learn.chatgpt.com/docs/app-server#list-threads-with-pagination--filters)
+provides filters and pagination for such an integration.
 
 ## Privacy before first chat
 

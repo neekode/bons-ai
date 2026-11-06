@@ -8,10 +8,17 @@ then try an example.**
 
 ## The workflow
 
-Understand the need, research existing capabilities, reuse or configure a suitable
-tool, and verify the result. Build something new only for a demonstrated gap.
-MCPs, external integrations, application features, packages and scripts are central
-to that discovery. See [tools and integrations](docs/tools.md).
+**Choose an outcome → find or create its task → work and verify → update its
+existing work home → pause or close.**
+
+Resume a continuing outcome before starting another task. Project files hold the
+goal, current state and acceptance; the saved conversation holds working context.
+A terminal or editor window is a way to access that task. See the
+[task lifecycle](docs/workflow.md#task-continuity-and-closeout).
+
+Research existing applications, MCPs, packages, scripts and integrations before
+building. Reuse or configure a suitable tool, then verify its result. See
+[tools and integrations](docs/tools.md).
 
 ## Starter session commands
 
@@ -23,23 +30,14 @@ adapt this boilerplate as your workflow grows.
 
 ## Why organize it this way?
 
-**Governance** is your working agreement: how to research, get approval and check
-results. Shared rules live in [AGENTS.md](AGENTS.md); projects add their purpose,
-constraints and current work.
+**Governance** is the working agreement in [AGENTS.md](AGENTS.md). Projects add
+their purpose, constraints and current work. Keep useful decisions and a short
+queue in their existing homes; update stale notes and promote recurring lessons.
 
-- **Contextualization:** relevant goals and decisions reduce repeated explanations.
-- **Scope drift:** a short queue and clear limits keep work on the agreed goal.
-- **Knowledge curation:** update useful notes, retire stale ones and promote
-  recurring lessons into shared guidance.
-
-The guidance evolves as you try, check and learn. Maintain results in place instead
-of accumulating session reports. Use the [coaching prompt](docs/workflow.md#learn-by-checking)
-to understand a choice and verify it yourself.
-
-Keep a small set of named tasks: resume a continuing outcome, update its existing
-work home and archive its conversation after accepted closeout. The
-[task lifecycle](docs/workflow.md#task-continuity-and-closeout) explains the
-person's decisions, the agent's housekeeping and the selected tool's controls.
+You choose priorities, set limits and accept results. The agent finds continuing
+work, checks current state, maintains its work home and prepares closeout. Start
+with one task. Use the [coaching prompt](docs/workflow.md#learn-by-checking) to
+understand a choice and verify it yourself.
 
 ### Why use the command line?
 
@@ -48,10 +46,8 @@ It lets you shape your editor and terminal layout, work in project folders and
 combine assistants with local tools, MCPs and, where supported, scripts.
 See [Codex's examples](https://learn.chatgpt.com/docs/codex/cli).
 
-Apps can offer tools too; this workflow teaches direct control of your working
-environment. Rules and project knowledge stay in readable files you can reuse
-across compatible assistants. Each assistant must read them; chat histories stay
-with their tools.
+Project rules and knowledge stay in readable files reusable across compatible
+assistants. Verify each assistant loads them; conversations stay with their tools.
 
 ## Examples
 
@@ -72,4 +68,4 @@ For a combined view in VS Code, open [workspace.code-workspace](workspace.code-w
 > for training opt-outs and Codex's `config.toml` settings to disable optional
 > analytics and diagnostic exports. Cloud processing still sends data off-device.
 
-v0 · [MIT license](LICENSE) · [Template maintenance](now.md)
+v0 baseline · [Next revision draft](now.md) · [MIT license](LICENSE)

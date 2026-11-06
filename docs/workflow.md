@@ -43,38 +43,53 @@ in its existing home when recording is requested.
 
 ## Working together
 
-An **agent** is an assistant session with access to tools; a **model** is the
-engine behind its responses. Multiple agents can use the same app or CLI.
-Multi-CLI means using different command-line programs.
+An AI model generates the assistant's responses. Tools use different names; here:
 
-Give each writer a named target and outcome. Start with one agent and review its
-result. Optionally use a second session of the same tool, or another tool, to review
-completed work. For parallel work, assign separate projects or nonoverlapping
-files; one owner reviews shared changes afterwards.
-Do not let agents mutate the same Git index or overlapping files concurrently.
-Use sequential work or [Git worktrees](https://git-scm.com/docs/git-worktree)
-for overlapping development, after choosing a committed starting point and branches.
+| Term | Meaning |
+| --- | --- |
+| Project | The work and its files, rules and existing queue or README |
+| Outcome | A bounded result with a scope, next action and acceptance check |
+| Saved task | A conversation tied to that outcome; some tools call it a thread or session |
+| Agent | The assistant carrying out an assignment, using a model and tools |
+| Client | The terminal, app or editor view through which you access a task |
 
-A lead agent may delegate bounded work if your chosen tool supports it. Give
-separate clients explicit assignments and the context each needs.
-Use the project README or existing queue for durable progress and the next step.
-Update that home when useful; do not create a report for every session. A newcomer
-resumes by reading shared rules, local guidance and current work, then checking
-fresh state rather than trusting a previous agent's claims.
+Project files own durable results and current work; the selected tool owns saved
+conversation history and runtime status. Several client views may access one task.
+A closed window therefore does not establish that its outcome is complete.
+Multi-CLI means using different command-line programs; their histories may be separate.
+
+Start with one agent; another can review completed work. For parallel work, give
+writers distinct targets and outcomes, with one owner reviewing shared changes.
+Keep overlapping edits and Git operations sequential, or use
+[Git worktrees](https://git-scm.com/docs/git-worktree) after choosing a committed
+starting point and branches.
+
+Where delegation is supported, assign bounded work and supply the context each
+worker needs. Separate clients need explicit assignments; shared files do not
+mean shared conversation context.
 
 ### Task continuity and closeout
 
-A conversation holds working context; the project's existing work home holds
-the authoritative outcome, next action and acceptance. Resume the same task on
-another day while its objective continues. Start a separate named task when the
-outcome changes. Use the selected tool's compaction feature for long continuing
-context rather than creating a replacement merely because a chat is long.
+Establish the outcome, scope and acceptance in the existing work home, then inspect
+the native working-task list. Match project and outcome, accounting for moved
+checkouts and worktrees; a similar title alone is insufficient. For authorized work:
 
-Agree a small working set per project. One task is the beginner default; three
-unarchived working tasks is a useful starting limit, with up to five for explicitly
-separated parallel work. Waiting and unloaded primary tasks still occupy that
-working set. Duplicate terminal views and automatic safety reviews do not.
-Subdirectories and worktrees do not create extra project allowances. These are
+| Lookup result | Next action |
+| --- | --- |
+| One clear continuing outcome | Resume its existing task by ID where supported |
+| Several possible matches | Offer a choice with names, status and next actions |
+| No match after a complete lookup | Check capacity, then create a named task if requested or agreed |
+| Incomplete or unavailable inventory | Report what is unknown; resolve it or get explicit direction before creating another task |
+
+Read-only `context` and `status` report the match and capacity without renaming,
+resuming, messaging or archiving tasks. On resume, confirm today's directory,
+checkout, changed files, scope and effective tools. Saved history does not prove
+current state or expand authority. Use compaction when useful for a long continuing task.
+
+Start with one task per project. Three unarchived primary tasks is a useful routine
+limit; allow up to five for explicitly separated parallel work. Waiting and unloaded
+tasks count; duplicate views and automatic safety reviews do not. Subdirectories
+and worktrees do not add allowances. Adapt these defaults to the project; they are
 workflow limits unless the selected client demonstrably enforces them.
 
 | Disposition | What to retain and do |
@@ -83,13 +98,11 @@ workflow limits unless the selected client demonstrably enforces them.
 | Long wait | Record the dependency and resumption condition in the existing owner, then archive when closeout is authorized |
 | Complete | Verify the selected outcome, reconcile useful results, release only finished/cancelled owned background work and archive after the final handoff |
 
-The person chooses priorities and accepts human results. The agent finds the
-continuing scope, maintains its owner and prepares native closeout. Read-only
-`context` and `status` do not rename, resume or archive tasks. A completed turn
-does not prove the objective is complete; archiving does not prove processes
-stopped. Confirm native behavior, including descendant handling and restoration,
-before a bulk reset. Keep historical transcripts with their tool rather than
-exporting duplicate session reports. Deletion and publication keep separate scope.
+The person accepts the outcome; the agent maintains its work home and prepares
+closeout. A completed turn does not prove scope completion, and archival does not
+prove process release. Verify native archive/restore behavior, including children,
+before bulk operations. Keep transcripts with their tool. Deletion and publication
+retain separate scope.
 
 For a selected Codex installation, see [native task controls](tools.md#continue-and-close-a-codex-task).
 For another CLI, verify its equivalent behavior rather than assuming Codex syntax.

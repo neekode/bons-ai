@@ -83,13 +83,25 @@ Check its file-reading activity where available. For future sessions, configure
 - [Magic](examples/magic/README.md): discover deck/catalog integrations before analysis.
 - [Automation](examples/automation/README.md): research cross-ecosystem control.
 
-Use its starting prompt. Complete one small task, review changes, explain one
-decision and repeat one check yourself. Next time, resume the same saved
-conversation for a continuing outcome, then ask for `context`; opening a new
-conversation does not restore the old one. When the scope is accepted or handed
-off, have the agent prepare native closeout. Try archive and restore once with
-your selected tool. See [task continuity](docs/workflow.md#task-continuity-and-closeout)
-and the other [session requests](docs/workflow.md#session-requests).
+Use its starting prompt. Choose one outcome, research a suitable existing tool,
+then complete an approved small step. Review the result, explain one decision and
+repeat one check yourself. Keep useful results and the next action in the existing
+project README or queue. The Files example offers a
+[two-visit exercise](examples/files/README.md#try-it-over-two-visits).
+
+## Returning to work
+
+1. Open the project folder and its CLI's saved-task picker. Match project and
+   outcome; choose explicitly if several tasks fit.
+2. Resume, then ask for `context`. Confirm today's folder, files and next action.
+3. Continue within scope. For a short pause, keep the task and next action. On
+   completion or a long wait, record the result or dependency and ask the agent
+   to prepare archiving after a final handoff.
+
+Closing the terminal keeps the saved task. Check capacity before creating a task
+for a new outcome. See [task continuity](docs/workflow.md#task-continuity-and-closeout)
+and [Codex controls](docs/tools.md#continue-and-close-a-codex-task); verify the
+equivalent controls for another CLI.
 
 ## Optional: add another agent
 

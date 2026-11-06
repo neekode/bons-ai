@@ -51,6 +51,27 @@ intact; review any deletion separately from simple moves.
 **Useful result:** a maintainable structure and a verified small trial, with the
 accepted result and next step kept here when the user requests recording.
 
+## Try it over two visits
+
+1. **First visit:** choose a folder and outcome, such as reviewing a picture
+   organization plan. Select its task after checking capacity, then request a
+   read-only inventory and proposal. Ask the agent to name the task and record
+   the scope, proposal and next action here. Note its ID where available and
+   exit normally.
+2. **Second visit:** resume the same task and ask for `context`. Confirm today's
+   folder, files and next action; check that task identity and archive status stay
+   unchanged. Finish the review or explicitly approve a small trial before changing
+   files. On acceptance, record the result and check owned background work before
+   the final handoff and archiving.
+
+Archive and restore once; confirm history, dependencies and any child tasks, then
+archive again if complete. Use [Codex controls](../../docs/tools.md#continue-and-close-a-codex-task)
+or verify your CLI's equivalent.
+
+**Success check:** you recover the same continuing task and explain its next step.
+Complete the learner checkpoint below; acceptance remains in the
+[template queue](../../now.md).
+
 **Learner checkpoint:** explain why the proposed structure fits how you find
 music or pictures. After an approved trial, open one file and verify an affected
 playlist or catalog reference yourself. Identify what evidence justifies any
