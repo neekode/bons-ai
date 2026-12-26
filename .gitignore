@@ -1,6 +1,8 @@
-# Optional independent checkouts and reproducible output.
+# Optional independent checkouts, processing cache and task scratch.
 /repos/
 /cache/
+.scratch/
+/quick-start/dist/
 
 # Local editor state.
 /.idea/

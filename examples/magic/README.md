@@ -1,67 +1,56 @@
-# Magic: deck research and analysis
+# Magic · review a deck
 
-## Purpose
-
-Use a Moxfield deck to review its plan, mana, card access, interaction and
-constraints. Research existing deck and MTG catalog capabilities before
-browsing every card or writing a new deck-analysis script.
-
-## Project inputs
-
-- Deck: a user-selected public Moxfield URL or deck export.
-- Format, theme and desired play experience: ask the user.
-- Collection preference and budget: ask; a deck list is not ownership evidence.
-- Review baseline: record the source and retrieval time once actually obtained.
-
-## Reuse existing capabilities
-
-[Moxfield](https://moxfield.com/) is the deck source;
-[Scryfall](https://scryfall.com/docs/api) is a card-catalog research starting point.
-Inspect available MCPs, plugins, native features and packages for deck retrieval,
-card search, batch lookup and existing analysis. Catalog access alone does not
-establish a deck-balance analysis capability.
-
-One [community MCP candidate](https://github.com/cardosogguilherme/scryfall-moxfield-mcp)
-reports Scryfall search/batch lookup and a Moxfield deck route. It is unvetted here:
-inspect its current tool schemas, license, maintenance and access requirements
-before recommending installation. If a connection is approved, test a read-only
-operation. This is not a bundled or official Moxfield/Scryfall connection.
-
-Start with tools already available. If direct retrieval is blocked, use a
-user-provided export through the site's supported interface. Review the supplied
-list while identifying useful catalog lookups or integration gaps; mark facts
-that still need checking. Add a new MCP when its capabilities justify the setup.
-
-## Next
-
-- [ ] Obtain the selected deck through a supported connection or supplied export.
-      Use available catalog data to check card facts, separate active cards from
-      sideboard and maybeboard, and review the exact list against the user's goals.
-
-## Use the session commands
-
-Use these inside the agent; shared meanings live in the
-[workflow reference](../../docs/workflow.md#session-requests).
-
-- `context examples/magic`: establish the chosen deck, format and goals.
-- `discover examples/magic`: compare existing deck/catalog tools and access.
-- `check examples/magic`: verify the supplied or retrieved deck, its boards and
-  card-data sources; test a new connection only within its approved scope.
-- `advance examples/magic`: complete the requested review using that verified list.
-- `trim examples/magic`: propose consolidating notes or repeated findings.
-- `status examples/magic`: report the reviewed list, result and next action.
+Review how a deck plays, including its plan, mana, card access and
+interaction. The deck list is the source of truth for the current build.
+Keep proposed swaps separate until the owner decides.
 
 ## Start here
 
-> Read this project's AGENTS.md and README. Start with my chosen Moxfield URL or
-> export and ask about my deck goals. Discover existing tools for deck retrieval
-> and catalog research, using what is already available. Explain any setup that
-> would help before installing or connecting tools. Review the actual list and
-> separate checked facts, strategic judgments, proposed swaps and unresolved questions.
+> Read this project's AGENTS.md and README. As Curator, help me review
+> a deck. Ask for my public Moxfield link or export, the format and what
+> I want the deck to do. Check which tools are already available. Separate
+> card facts, strategic judgments and proposed swaps. Leave the list alone.
 
-**Useful result:** a traceable deck review and a small set of justified options.
-Proposals do not change the adopted deck. No live integration has been tested here.
+## Next
 
-**Learner checkpoint:** verify one card claim against its catalog source and
-explain which deck boards were analyzed. Explain why one proposed change fits
-your goals, separating the source facts from strategic judgment.
+- [ ] Obtain the selected list and confirm its main deck, sideboard and
+      maybeboard. Agree which boards count toward the review. Ask about
+      budget and collection preferences before recommending changes.
+
+## Check the sources
+
+Use a [Moxfield](https://moxfield.com/) list or an export from its owner.
+Record which version you actually reviewed and when. A deck entry does
+not establish ownership. For card details, start with an existing catalog
+such as [Scryfall](https://scryfall.com/docs/api). Use available search and
+batch lookup for repeated checks. Catalog access alone cannot explain how
+a deck will play.
+
+One [community MCP candidate](https://github.com/cardosogguilherme/scryfall-moxfield-mcp)
+describes card and deck tools. Before recommending it, inspect the current
+operations, permissions, maintenance and license. A separately approved
+trial should demonstrate one read-only deck retrieval and one card lookup.
+No connection is bundled or verified here.
+
+If retrieval is blocked, review a supplied export and mark missing data.
+For example, if the export combines boards, ask which cards are active before
+drawing a conclusion about the main deck.
+
+## Return to this review
+
+| [Request](../../docs/workflow.md#session-requests) | What to check |
+| --- | --- |
+| `context Magic` | Which list, boards, format and player goals belong to this outcome? |
+| `discover Magic` | Which available tools can fetch the list, look up cards or analyze it? |
+| `check Magic` | Can you trace a claim to the selected list and a checked catalog entry? |
+| `advance Magic` | Review one issue against the verified list and suggest a justified change. |
+| `docs Magic` | In your copy, replace the current finding, source, evidence limits and next question. |
+| `trim Magic` | Identify superseded reviews and duplicated card data. Propose what to keep. |
+
+If the list changed between visits, recheck affected counts and reasoning.
+Keep the current list in its native home. Avoid posting private inventory
+or copying the entire catalog into notes.
+
+**Learner checkpoint.** Verify one fact against the catalog. Explain which
+boards you counted and why one proposed change fits your goal. Show what
+would make you reconsider it.

@@ -1,4 +1,13 @@
 * text=auto
+.gitattributes text eol=lf
+.gitignore text eol=lf
 *.md text eol=lf
+*.mjs text eol=lf
 *.json text eol=lf
 *.code-workspace text eol=lf
+*.cs text eol=lf
+*.xaml text eol=lf
+*.ps1 text eol=lf
+*.manifest text eol=lf
+*.html text eol=lf
+*.cff text eol=lf

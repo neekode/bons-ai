@@ -1,128 +1,243 @@
 # Tools and integrations
 
+## What you need
+
+| Goal | Tools |
+| --- | --- |
+| Read the rules, update notes or try an example | A folder and a text editor |
+| Prepare a new workspace offline on a Mac or another desktop | [`bons-ai.html`](../QUICK-SETUP.md#browser-quick-start), a browser with JavaScript and ZIP extraction |
+| Create a project offline with [Windows Quick Start](../QUICK-SETUP.md#windows-quick-start) | `bons-ai.exe` and [.NET Framework 4.8](https://learn.microsoft.com/en-us/dotnet/framework/install/on-windows-11) |
+| Ask an agent to set up or continue work | One client with file access and its chosen model or account |
+| Install a client through npm | Node.js and npm for that installation and its launcher |
+| Track changes or clone repositories | Git |
+| Check just the [map](workspace.md#check-a-map) or build the browser page | Node.js 24.4+, with no package install |
+| Check real folders and Git boundaries or run the full map tests | Node.js 24.4+ and Git |
+
+Session commands are requests you type in a conversation. They work
+through the [shared instructions](#shared-instructions). You can start
+without installing a hook, editor extension, background service or MCP server.
+
 ## Start with one CLI
 
-This starter teaches a terminal workflow. Use an existing AI CLI if you have one,
-or choose one below. Launch it in the workspace folder and verify its file access
-with the [quick setup prompt](../QUICK-SETUP.md#3-verify-workspace-access).
-Your editor and provider can vary. Add tools and connections when they solve a
-need in your current task.
+Choose a client that can read an approved folder, follow instructions, show
+its work and request permission for changes. A [CLI agent](../QUICK-SETUP.md#start-a-cli-agent)
+runs in any terminal. An app with the same capabilities
+can use the same prompts. With a chat-only client, share a reviewed extract
+and apply changes yourself.
 
-## CLI setup
-
-For the difference between a CLI, an app and a terminal, see the
-[quick setup explanation](../QUICK-SETUP.md#apps-clis-and-terminals).
-
-Start with one tool you can access; check its current account requirements and
-costs. Add another only for a useful review, comparison or missing capability.
-These are Windows PowerShell installation routes. The official guides cover
-account requirements and other platforms.
-
-**Before an npm install command:** follow the
-[Node.js and npm setup](../QUICK-SETUP.md#install-nodejs-and-npm-for-npm-based-tools).
-The Node.js installer includes npm; verify both before installing the CLI.
-
-| CLI         | Install                                 | Check / launch                        | Official guidance                                                                                                               |
-| ----------- | --------------------------------------- | ------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
-| Codex       | `npm.cmd install -g @openai/codex`      | `codex.cmd --version` / `codex.cmd`   | [Setup](https://developers.openai.com/codex/cli/), [access](https://developers.openai.com/codex/auth/)                          |
-| Claude Code | `winget install Anthropic.ClaudeCode`   | `claude --version` / `claude`         | [Setup](https://code.claude.com/docs/en/setup), [first session](https://code.claude.com/docs/en/quickstart)                     |
-| Gemini CLI  | `npm.cmd install -g @google/gemini-cli` | `gemini.cmd --version` / `gemini.cmd` | [Setup](https://geminicli.com/docs/get-started/installation/), [access](https://geminicli.com/docs/get-started/authentication/) |
-
-If WinGet is unavailable, use Claude's official native installer. Standalone
-Codex installation is also documented upstream. Use the provider's troubleshooting
-for failed downloads or sign-in; do not disable machine-wide protections or delete
-dependencies blindly. For a blocked npm-installed PowerShell launcher, use its
-`.cmd` form. If a command is missing, reopen the terminal and check installation.
-
-## Continue and close a Codex task
-
-From the chosen project directory, `codex.cmd resume` opens its saved-task picker;
-`codex.cmd agents` opens the shared controller. Select by
-[project and outcome](workflow.md#task-continuity-and-closeout), or use
-`codex.cmd resume <id>` for a known task. `resume --last` chooses the most recent
-task in the current directory. For a moved task, use `resume --all` and confirm
-the current checkout. If saved and current directories differ, Codex can ask which
-to use; explicit `-C <directory>` takes precedence.
-
-Inside a task, `/rename` names the outcome, `/compact` shortens long context and
-`/ps` shows background work. `/quit` exits the client while preserving the saved
-task. After the final handoff, `/archive` retains history and removes the task from
-the working list; it stops a running turn. Restore with `codex.cmd unarchive <id>`,
-then resume. Use exact IDs for repeated names. See
-[official CLI controls](https://learn.chatgpt.com/docs/developer-commands).
-
-Check the whole task family after archive and restore; metadata-only listings can
-omit legacy child logs. Reconcile useful child results before closeout. Preserve
-the shared runtime and release only finished or cancelled owned background work.
-Report any remaining native confirmation instead of claiming closure.
-
-[Subagent limits](https://learn.chatgpt.com/docs/agent-configuration/subagents#global-settings)
-control spawned agents. Profiles select tools/configuration. Neither enforces the
-primary-task allowance; verify effective tools after resume and keep credentials
-and runtime paths in their private owners.
-
-### Optional IDE starters and task lookup
-
-One starter per selected project can open its resume picker in that directory; an
-optional workspace starter opens the shared controller. Directory selection and
-permissions are separate. Reusing a task can open another view; focusing an existing
-terminal needs editor support.
-
-Automatic matching remains a proposal; this template ships no selector or enforced
-task cap. Future automation should reuse the native manager's IDs and history and
-follow the [lookup rules](workflow.md#task-continuity-and-closeout).
-Codex's [thread listing](https://learn.chatgpt.com/docs/app-server#list-threads-with-pagination--filters)
-provides filters and pagination for such an integration.
+Read [privacy before first chat](#privacy-before-first-chat). Launch the
+client in the selected directory and try the [access check](../QUICK-SETUP.md#verify-workspace-access).
+Verify the working directory, actual reads and available tools when switching
+clients. Check each client's own saved tasks.
 
 ## Privacy before first chat
 
-Review the selected client's permissions and account controls before sharing
-private project data. Cloud model requests transmit working context. Turning off
-analytics or training does not eliminate service-side retention or connected-service
-logging; see [API retention](https://developers.openai.com/api/docs/guides/your-data).
-For another selected provider, review its [Claude data-usage guidance](https://code.claude.com/docs/en/data-usage)
-or [Gemini terms and privacy](https://geminicli.com/docs/resources/tos-privacy/).
+Quick Start and the local map checker send no analytics. The client you
+choose has its own defaults. To minimize collection from the start, review
+[optional analytics](#turn-off-optional-analytics) **before launching it**.
+The agent's first setup question can only affect future activity.
 
-### Account controls
+A cloud model receives your request and any context the client includes.
+Use a made-up project name for a trial. Review access to files, connected
+tools, history, [training and sharing](#training-and-sharing) and provider
+retention separately. For device-only processing, use local models and
+tools and verify what leaves the device before using sensitive material.
 
-- **Personal ChatGPT sign-in:** turn off **Settings > Data controls > Improve the
-  model for everyone**. This covers new ChatGPT conversations and Codex tasks.
-  Check Codex's separate **Include environments** setting and turn it off if
-  available; if it is absent, report it as unverified. Response feedback such as
-  thumbs up/down can allow the associated conversation to be used for training
-  despite the opt-out. See [ChatGPT data controls](https://help.openai.com/en/articles/7730893-data-controls-in-chatgpt).
-- **API key:** review the key's organization and project
-  [data-sharing settings](https://platform.openai.com/settings/organization/data-controls/sharing).
-  Keep feedback, evaluation/fine-tuning data sharing, and input/output sharing
-  disabled. API data is not used for model training by default, unless sharing is
-  enabled. Other agent applications or SDKs have their own tracing controls.
+See [OpenAI API data controls](https://developers.openai.com/api/docs/guides/your-data),
+[Claude data usage](https://code.claude.com/docs/en/data-usage) or
+[Gemini terms and privacy](https://geminicli.com/docs/resources/tos-privacy/).
 
-### Optional: Codex analytics and diagnostic exports
+## CLI setup
+
+Start with a tool you can access. Review account requirements and cost.
+These commands are for Windows PowerShell. For another platform use the
+provider's guide. Before using npm, follow the
+[Node.js and npm checks](../QUICK-SETUP.md#install-nodejs-and-npm-for-npm-based-tools).
+
+| CLI | Install if needed | Check and launch | Provider guidance |
+| --- | --- | --- | --- |
+| Codex | `npm.cmd install -g @openai/codex` | `codex.cmd --version` then `codex.cmd` | [Setup](https://learn.chatgpt.com/docs/codex/cli) and [access](https://learn.chatgpt.com/docs/auth) |
+| Claude Code | `winget install Anthropic.ClaudeCode` | `claude --version` then `claude` | [Setup](https://code.claude.com/docs/en/setup) and [first session](https://code.claude.com/docs/en/quickstart) |
+| Gemini CLI | `npm.cmd install -g @google/gemini-cli` | `gemini.cmd --version` then `gemini.cmd` | [Setup](https://geminicli.com/docs/get-started/installation/) and [access](https://geminicli.com/docs/get-started/authentication/) |
+
+Claude and Codex also document standalone installation. For a native Codex
+install, use `codex` in place of `codex.cmd` throughout this guide. If a command is
+missing after installation, reopen the terminal and check the installation.
+For an npm launcher blocked in PowerShell, try its `.cmd` form. Follow the
+provider's troubleshooting steps and keep machine protections enabled.
+
+## Codex in Quick Start
+
+**Use Codex** looks for an installed `codex.exe` and shows its path. Check
+the location. Quick Start uses Windows' cached signature checks and requires
+the OpenAI publisher before launching it. If it can't verify the file,
+choose a trusted copy or [use a terminal](../QUICK-SETUP.md#start-a-cli-agent).
+Local setup and other clients work independently.
+
+- **Open Codex** starts a session in the workspace. It does not send the
+  suggested prompt. Check the folder, permissions and loaded tools first.
+- **Sign in with ChatGPT** asks the CLI to start its browser sign-in.
+  **Use an OpenAI API key** passes a masked entry to `codex login --with-api-key`
+  over standard input after confirmation. API usage is billed separately.
+  Either sign-in may replace the existing login for this user. Codex can
+  store credentials in a local file or system credential store. See
+  [Codex authentication](https://learn.chatgpt.com/docs/auth). Use `codex logout`
+  in the same profile to sign out. Keep an existing login if it works.
+- **Disable optional analytics for this launch** starts checked. Quick Start
+  requests the [listed Codex settings](#optional-codex-analytics-and-diagnostic-exports)
+  for each command it launches. Clearing the box leaves the client's settings
+  alone. This doesn't edit the profile or affect sessions opened elsewhere.
+  Managed settings, model requests and data retention still apply.
+
+## Use an API key
+
+Keep an existing sign-in if it meets your needs. A key authenticates provider
+requests. The client supplies local tools and the
+[initialization procedure](workspace.md#initialize) defines the work.
+A model endpoint alone cannot inspect a folder.
+
+### OpenAI with Codex
+
+Check `codex.cmd login status` privately before changing an existing login.
+For API billing, review [pricing](https://developers.openai.com/api/docs/pricing) and choose
+the intended [Platform project and key](https://platform.openai.com/api-keys).
+Usage is billed through the API account. Some cloud features require ChatGPT
+sign-in. See [Codex authentication](https://learn.chatgpt.com/docs/auth).
+
+Have your credential manager supply `OPENAI_API_KEY` to a trusted PowerShell
+session. Run this block yourself before launching the assistant. The pipe
+passes the key through standard input. Never paste its value into a prompt,
+command, workspace file or log.
+
+```powershell
+if ([string]::IsNullOrWhiteSpace($env:OPENAI_API_KEY)) {
+    throw "Provide OPENAI_API_KEY through your private credential manager first."
+} else {
+    $env:OPENAI_API_KEY | codex.cmd login --with-api-key
+    if ($LASTEXITCODE -ne 0) { throw "Codex login failed." }
+    codex.cmd login status
+}
+```
+
+Codex can cache credentials in an OS store or local file. Keep both outside
+Git. After a stored login, open a fresh terminal without the injected variable.
+Confirm the intended login there and start `codex.cmd` in the workspace.
+Test a real request separately using the [fictional example](../QUICK-SETUP.md#verify-workspace-access).
+Then use the same `init` request as any other client.
+
+### Another provider
+
+[Gemini CLI](https://geminicli.com/docs/get-started/authentication/) supports
+a Gemini API key through `GEMINI_API_KEY`. Use its private setup, check file
+access and verify its [session controls](https://geminicli.com/docs/cli/session-management/).
+Keep model choice, endpoint, budget and secrets with the client. Changing
+providers requires no project rewrite or transcript transfer.
+
+## Continue and close a Codex task
+
+Use [native controls](https://learn.chatgpt.com/docs/developer-commands)
+after matching the [project and outcome](workflow.md#task-continuity-and-closeout).
+Replace `<id>` with the verified session ID. Use IDs when names repeat.
+
+| Where | Action |
+| --- | --- |
+| PowerShell in the project | `codex.cmd resume` opens the picker. `codex.cmd agents` opens the command center. `codex.cmd resume <id>` selects a known session. |
+| After a move | `codex.cmd resume --all` searches across directories. Check the working directory. An explicit `-C <directory>` takes precedence. `--last` alone selects the latest session in the current directory. |
+| Inside the conversation | `/rename` names the outcome, `/compact` shortens long context and `/ps` shows background terminals. `/quit` exits while preserving the saved session. |
+| After the final handoff | Confirming `/archive` stops a running turn and removes the task from active lists while keeping history. Restore with `codex.cmd unarchive <id>` in PowerShell, then resume. |
+
+Reconcile useful child results before closing. Check the whole task family
+after archive and restore. A partial list can omit children. Preserve shared
+services and report any pending confirmation. The client's
+[subagent limits](https://learn.chatgpt.com/docs/agent-configuration/subagents#global-settings)
+govern spawned agents. The project's primary task allowance is a separate
+working agreement.
+
+### Optional editor shortcuts and task lookup
+
+The workflow needs no IDE or editor configuration. If you use VS Code,
+[workspace.code-workspace](../workspace.code-workspace) opens the bundled
+examples together. The [project map](workspace.md#reading-the-map) works
+independently of that view.
+
+If you want shortcuts, use one launcher per primary directory to open the
+agent's resume picker. Reuse it when Nodes share a folder. After a move, check the
+working directory, loaded rules, effective tools and selected Git root.
+Do not launch duplicate clients to find a thread.
+
+This template includes no automatic selector or enforced task cap. A front
+end can use native IDs and [thread listing](https://learn.chatgpt.com/docs/app-server#list-threads-with-pagination--filters)
+where supported. Check all relevant pages and filters before treating an
+empty result as complete. Keep client bindings and private IDs local.
+
+## Turn off optional analytics
+
+Use this checklist when the person says yes to the [privacy question](workspace.md#privacy-first).
+A preview uses the same checklist without edits.
+
+1. Identify the selected client, version, login type and effective settings.
+   Check the current documentation. Inspect just the relevant settings,
+   without printing secrets or copying configuration into the project.
+2. Cover usage metrics, crash reports, feedback uploads, tracing and
+   diagnostic exports. Check the front end and enabled integrations too.
+   Explain the effect on features and who else would be affected. Use the
+   narrowest supported settings. Get agreement before changing anything
+   that affects other apps, projects, profiles or accounts.
+3. Apply only agreed changes. Keep the original values private for undo.
+   Respect managed controls and keep required security, billing, service
+   and audit functions intact. If a control is unavailable, say so.
+4. Recheck effective settings in a fresh client when safe. Report what is
+   off, still enabled, required, pending restart or unknown and how to
+   restore the previous values. A settings check alone cannot prove zero
+   outbound traffic.
+
+| Client | Controls to review |
+| --- | --- |
+| Codex | [Built-in analytics](https://learn.chatgpt.com/docs/config-file/config-advanced#observability-and-telemetry), feedback submission and separate log, trace and metric exporters. See the example below. |
+| Claude Code | [Telemetry settings](https://code.claude.com/docs/en/data-usage#telemetry-services) include `DISABLE_TELEMETRY=1` and `DISABLE_ERROR_REPORTING=1`. Check feedback and survey controls and any [configured exporters](https://code.claude.com/docs/en/monitoring-usage) separately. Some features can become unavailable. |
+| Gemini CLI | Set [`privacy.usageStatisticsEnabled`](https://geminicli.com/docs/reference/configuration/) to `false`. Check [telemetry](https://geminicli.com/docs/cli/telemetry/) separately, including `telemetry.enabled` and environment overrides. |
+| Other client | Follow that client's documented controls. Report gaps rather than guessing keys or editing unrelated tools. |
+
+### Training and sharing
+
+Training preferences are a separate choice. Review them with the account
+owner before changing them.
+
+- With a personal ChatGPT sign-in, turn off **Settings → Data controls →
+  Improve the model for everyone** to opt out for new conversations.
+  Review any environment-sharing controls shown by your client. Submitting
+  feedback can share the associated conversation. Check
+  [ChatGPT data controls](https://help.openai.com/en/articles/7730893-data-controls-in-chatgpt).
+- With an OpenAI API key, review the organization and project's
+  [sharing settings](https://platform.openai.com/settings/organization/data-controls/sharing).
+  Keep feedback, evaluation, fine-tuning and input/output sharing disabled
+  for private work. API data is excluded from training by default unless you
+  opt in. Other applications and SDKs can have their own tracing controls.
+
+### Optional Codex analytics and diagnostic exports
 
 <details>
-<summary>Configure these settings if you choose to use Codex</summary>
+<summary>Configure these settings only if you choose Codex</summary>
 
-Codex's default **user-level** file is `%USERPROFILE%\.codex\config.toml` on
-Windows or `~/.codex/config.toml` elsewhere. It affects other Codex workspaces
-too. These edits configure Codex; review other selected clients separately.
+The default user-level file is `%USERPROFILE%\.codex\config.toml` on Windows
+or `~/.codex/config.toml` elsewhere. Changes can affect all Codex workspaces
+for that user. Project-level files cannot set the `otel` section. Check
+[managed requirements](https://learn.chatgpt.com/docs/enterprise/managed-configuration)
+and the effective profile before proposing edits.
 
 1. Check `codex.cmd --version` and the current
    [configuration reference](https://learn.chatgpt.com/docs/config-file/config-reference).
-   The version command identifies the CLI; it does not validate configuration.
-   Open the existing file in your editor and keep it open through verification.
-2. Find the existing definitions for analytics, feedback and otel. Update their
-   current keys; add a missing section only once. TOML keys belong to the section
-   above them until another header starts. Repeating a table or key can be invalid;
-   see [TOML tables](https://toml.io/en/v1.0.0#table). Existing dotted or inline forms
-   also count as definitions. Ask for help with the error and redacted relevant
-   lines if you cannot identify where an edit belongs.
-3. Review the change: only the intended settings should differ. Preserve unrelated
-   values and use the editor's undo/history for the edits; do not replace the whole
-   file or publish its contents. The block below shows the target settings.
-4. Check syntax with a TOML-aware editor or parser if available, then restart the
-   relevant Codex client when active work can safely pause. Check that it starts
-   without configuration errors. If it fails, undo these edits and save. A syntax
-   pass alone does not prove that the installed client supports every setting.
+   Open the existing file and keep it open through verification.
+2. Find each setting below. Update existing keys and add missing sections
+   only once. TOML keys belong to the preceding section until the next
+   header. Dotted and inline forms count too. Check the
+   [TOML table rules](https://toml.io/en/v1.0.0#table) if unsure.
+3. Review only the intended changes. Preserve unrelated settings and keep
+   the editor's undo history available. Share only redacted error details.
+4. Check syntax with a TOML-aware editor or parser. Restart the selected
+   client when work can safely pause and check for configuration errors.
+   Undo the edits if startup fails. A version check alone cannot validate
+   a configuration.
 
 ```toml
 [analytics]
@@ -136,67 +251,98 @@ exporter = "none"
 trace_exporter = "none"
 metrics_exporter = "none"
 log_user_prompt = false
+log_agent_responses = false
+log_guardian_assessments = false
+log_sse_deltas = false
 ```
 
-These settings disable optional analytics and diagnostic exports and block local
-feedback submission. They preserve the model, tools, history and memory settings;
-fewer exported diagnostics can make troubleshooting harder.
-See [Codex telemetry and feedback controls](https://learn.chatgpt.com/docs/config-file/config-advanced#observability-and-telemetry).
-
-**For processing to stay on your device:** use a local model and local tools,
-with outbound connections disabled and verified. These Codex settings alone do
-not provide that; cloud requests, local history and connected services remain
-separate privacy considerations.
+When effective, these settings disable built-in analytics, `/feedback`
+submission and the listed diagnostic exports. Fewer diagnostics can make
+troubleshooting harder. Check any host app separately. Model requests,
+provider retention, local history and training controls are independent.
 
 </details>
 
 ## Shared instructions
 
-AGENTS.md is the only instruction file supplied by default. Start each agent with
-an explicit request to read it, as shown in [quick setup](../QUICK-SETUP.md).
-An agent cannot infer shared rules it has not loaded.
+AGENTS.md is the only instruction format supplied. Start with an explicit
+request to read the applicable files. Codex normally loads project guidance
+from the Git root down to the working directory. An independent checkout
+can start a new chain. A ZIP may have no Git root to discover. Verify
+actual reads from the parent and the project. Follow links explicitly.
 
-For later automatic loading, have the chosen agent verify its client's supported
-mechanism and create only the needed project-local loader or configuration.
-Claude and Gemini can use small imports; other tools may load AGENTS.md directly.
-Keep one policy owner and verify actual file reads. Do not create files for tools
-the user has not chosen. Launching inside a child also requires access to the
-shared root guidance; a Markdown link is a reading request, not an automatic import.
+Keep essential project protections usable in an independent checkout.
+Report missing shared guidance. An independent team can adopt a reviewed
+agreement locally, keeping the source revision and local differences.
+Review future updates deliberately. A link to another repository grants no
+authority to execute its tools.
 
-You can ask:
+> Check this client's instruction loading. If an extra file is needed,
+> create only a minimal project-local pointer to AGENTS.md. Keep the rules
+> in AGENTS.md and show me how to verify the loaded instructions.
 
-> Check this tool's project-instruction mechanism. If it needs an extra startup
-> file to load AGENTS.md, create only that minimal project-local pointer. Keep the
-> rules in AGENTS.md and report how I can verify it loaded.
-
-Official behavior: [Codex](https://developers.openai.com/codex/guides/agents-md/),
-[Claude](https://code.claude.com/docs/en/memory),
+Check the chosen client's guidance for [Codex](https://learn.chatgpt.com/docs/agent-configuration/agents-md),
+[Claude](https://code.claude.com/docs/en/memory) or
 [Gemini](https://geminicli.com/docs/cli/gemini-md/).
+
+## Building an interface
+
+Keep the project map, instructions and handoff readable on their own.
+Let the interface handle sign-in, model selection, permissions, analytics
+and native thread lookup. Test a return visit without that interface.
+The template bundles no AI runtime and requires no account of its own.
+
+Both Quick Start versions use [the same map](standard.md#map-v1) and
+produce the same handoff. The [browser page](../QUICK-SETUP.md#browser-quick-start)
+generates a ZIP. The Windows app writes a new folder and can open a
+terminal. Only the optional [Codex controls](#codex-in-quick-start) know
+about a particular provider. Keep that separation when adding a client.
+
+Before distributing a client, check what you ship and how it connects.
+
+- **Using an installed client.** For Codex, the [app-server protocol](https://learn.chatgpt.com/docs/app-server)
+  supports custom interfaces. Identify your client, preserve approvals
+  and explain which files and requests reach the provider. Check the
+  host app's analytics independently of the runtime's settings. In
+  [Codex 0.180.0](https://github.com/openai/codex/blob/rust-v0.180.0/codex-rs/cli/src/main.rs#L4082-L4101),
+  app-server defaults analytics off. Check `codex app-server --help`, the
+  actual launch flags, effective user settings and exporters for your build.
+- **Bundling code.** Review the exact release and dependencies. For the
+  open-source Codex components, follow the [Apache 2.0 license](https://github.com/openai/codex/blob/main/LICENSE)
+  and [NOTICE](https://github.com/openai/codex/blob/main/NOTICE). Include
+  the license, preserve applicable notices and mark modified files. The
+  template's MIT license covers its own material.
+- **Calling a hosted API.** Review the provider's terms, billing, data
+  handling and end-user disclosures. Never ship a shared key. See the
+  [OpenAI Services Agreement](https://openai.com/policies/services-agreement/).
+- **Offering Sign in with ChatGPT directly.** Check the [specific terms](https://openai.com/policies/sign-in-with-chatgpt-terms/)
+  for your scopes. Persistent tokens stay local under user control. ChatGPT
+  plan use requires a user-controlled runtime, a free path to that feature
+  and express consent for background use. Review eligibility for
+  [paid or hosted apps](https://developers.openai.com/siwc/token-sharing-open-source/).
+
+Document actual data flows, retention and ways to opt out or disconnect.
+Check the release against applicable law, agreements and platform rules.
+Test each privacy promise against the distributed build.
 
 ## MCPs and external integrations
 
-**Do not reinvent the wheel.** Discover existing applications, catalogs, packages,
-plugins, CLIs, APIs and MCPs before choosing custom code or repetitive research.
-Compare actual operations, compatibility, maintenance, permissions and cost.
-Reuse good findings and refresh them when capabilities or requirements change.
+Check application features, catalogs, packages, plugins, CLIs, APIs and
+MCPs before building. Compare actual operations, compatibility, maintenance,
+permissions and cost. Reuse findings while the inputs and capabilities hold.
 
-MCP is a standard way for assistants to access tools and context from a server.
-That server can be a local process or a remote service; local MCP use does not
-require a dedicated always-on machine. A native app feature, CLI or API may be a
-better fit for a particular job. See the official
-[architecture](https://modelcontextprotocol.io/docs/learn/architecture) and
-[local connection guide](https://modelcontextprotocol.io/docs/develop/connect-local-servers).
+The Model Context Protocol (MCP) lets assistants use tools and context
+from a server. That can be a local process or a remote service. See the
+[MCP architecture](https://modelcontextprotocol.io/docs/learn/architecture)
+and [local connection guide](https://modelcontextprotocol.io/docs/develop/connect-local-servers).
 
-For a useful connection:
-
-1. Define the job and inspect the actual exposed operations.
-2. Review permissions and data destinations; get direction before installation
-   or account connection. Share only nonsecret configuration and use the tool's
-   supported credential storage.
+1. Define the job and inspect available operations.
+2. Review permissions and data destinations. Get direction before installation
+   or account connection. Share only nonsecret configuration.
 3. Prove one permitted, representative operation and inspect the result.
-4. Check startup and shutdown, including whether each CLI session starts another
-   local process. Keep only connections with an actual consumer.
+4. Check startup and shutdown, including whether each client starts another
+   local process. Keep connections with a real consumer.
 
-The [Magic example](../examples/magic/README.md) demonstrates catalog/deck-tool
-research; [Automation](../examples/automation/README.md) demonstrates
-choosing existing cross-vendor software. Neither ships a preconfigured connection.
+[Magic](../examples/magic/README.md) explores catalog and deck tools.
+[Automation](../examples/automation/README.md) explores cross-vendor software.
+Neither example ships a connection.

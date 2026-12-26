@@ -1,0 +1,43 @@
+{
+  "formatVersion": 1,
+  "id": "practice",
+  "name": "Practice workspace",
+  "roots": [
+    { "id": "starter", "path": "." }
+  ],
+  "places": [
+    { "id": "examples", "kind": "sector", "name": "Examples", "guide": "examples/README.md" },
+    { "id": "collections", "kind": "zone", "name": "Collections", "parent": "examples" },
+    { "id": "home", "kind": "zone", "name": "Home", "parent": "examples" },
+    {
+      "id": "files",
+      "kind": "node",
+      "name": "Files",
+      "parent": "collections",
+      "root": "starter",
+      "path": "examples/files",
+      "work": "README.md"
+    },
+    {
+      "id": "magic",
+      "kind": "node",
+      "name": "Magic",
+      "parent": "collections",
+      "root": "starter",
+      "path": "examples/magic",
+      "work": "README.md"
+    },
+    {
+      "id": "automation",
+      "kind": "node",
+      "name": "Automation",
+      "parent": "home",
+      "root": "starter",
+      "path": "examples/automation",
+      "work": "README.md"
+    }
+  ],
+  "agents": [
+    { "id": "curator", "name": "Curator", "home": "collections", "links": ["files", "magic"] }
+  ]
+}

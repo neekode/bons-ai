@@ -1,0 +1,11 @@
+[
+  { "name": "Garden Club", "id": "garden-club", "description": "Three packets. Lend one and check that two remain." },
+  { "name": "Café Club & Co.", "id": "cafe-club-co", "description": "Deux sachets disponibles." },
+  { "name": "Cafe\u0301 Club & Co.", "id": "cafe-club-co", "description": "Preserve the combining accent in the name." },
+  { "name": "Biblioteca de semillas", "id": "biblioteca-de-semillas", "description": "Quedan dos paquetes." },
+  { "name": "種の図書館", "id": "project-7a2e306e56f366f89928", "description": "残りは2袋です。" },
+  { "name": "مكتبة البذور", "id": "project-06450643062a062806290020", "description": "تبقّى كيسان من البذور." },
+  { "name": "🌱", "id": "project-d83cdf31", "description": "Seedlings 🌱" },
+  { "name": "CON", "id": "project-con", "description": "Portable folder on Windows." },
+  { "name": "../Outside", "id": "outside", "description": "A label stays inside its chosen parent." }
+]

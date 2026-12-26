@@ -1,0 +1,19 @@
+{
+  "files": [
+    ".gitattributes", ".gitignore", "LICENSE", "README.md", "AGENTS.md", "MANIFESTO.md", "QUICK-SETUP.md", "now.md",
+    "workspace.example.json", "workspace.schema.json", "workspace.code-workspace",
+    "docs/standard.md", "docs/tools.md", "docs/workspace.md", "docs/workflow.md",
+    "tools/check.mjs", "tools/check.test.mjs", "examples/README.md",
+    "examples/files/README.md", "examples/files/AGENTS.md", "examples/magic/README.md",
+    "examples/magic/AGENTS.md", "examples/automation/README.md", "examples/automation/AGENTS.md"
+  ],
+  "en": {
+    "links": "> [Open your project]({project}/README.md) · [Project rules]({project}/AGENTS.md) · [Workspace map](workspace.json)\n>\n> The [MIT notice](LICENSE) belongs to the bons-ai template. Choose [sharing terms for your own work](docs/workflow.md#using-bons-ai-in-a-private-project) separately.\n\n",
+    "rules": "Read the [shared agreement](../../AGENTS.md) and [current work](README.md).\nUse this project's limits. Check the agreed result and one failure case.\nKeep decisions and the next action in this README. Confirm scope before editing.\n",
+    "notes": "# {name}\n\n{description}\n\n## Next\n\n- [ ] {first}\n\n## Limits\n\n{limits}\n\nUpdate this note with the result, evidence and one next step. Keep private details out of shared files.\n",
+    "description": "Describe the project and who it helps.",
+    "first": "Choose the first useful result and how to check it.",
+    "limits": "Ask before making changes beyond the agreed task.",
+    "prompt": "Read AGENTS.md and workspace.json. Give me context for project ID {node} in workspace {workspace}. Read the project rules and README for the goal, limits and first check. Leave files and sessions unchanged."
+  }
+}

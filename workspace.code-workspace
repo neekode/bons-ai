@@ -1,8 +1,8 @@
 {
   "folders": [
-    { "name": "Workspace", "path": "." },
+    { "name": "bons-ai", "path": "." },
     { "name": "Files", "path": "examples/files" },
     { "name": "Magic", "path": "examples/magic" },
-    { "name": "Automation", "path": "examples/automation" },
-  ],
+    { "name": "Automation", "path": "examples/automation" }
+  ]
 }

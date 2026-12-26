@@ -1,71 +1,58 @@
-# AI Workspace Starter Kit
+# bons-ai
 
-A small template for learning to work with AI assistants through the command
-line: organize projects, keep useful context and connect existing tools.
+An open-source template to keep agents in scope as projects grow.
+[Read the manifesto](MANIFESTO.md).
 
-**Start with [QUICK-SETUP.md](QUICK-SETUP.md): launch one AI CLI in your workspace,
-then try an example.**
+- [Share root rules](AGENTS.md). [Set limits per project](docs/workspace.md#how-rules-travel).
+- [Give each thread one goal](docs/workflow.md#context-for-one-outcome).
+- Long chats drift. [Save decisions and next steps](docs/workflow.md#living-documentation). [Trim stale notes](docs/workflow.md#trim).
 
-## The workflow
+## Make it yours
 
-**Choose an outcome → find or create its task → work and verify → update its
-existing work home → pause or close.**
+**Offline** · [Browser setup for macOS, Windows or Linux](QUICK-SETUP.md#browser-quick-start) ·
+[Windows app](QUICK-SETUP.md#windows-quick-start)
 
-Resume a continuing outcome before starting another task. Project files hold the
-goal, current state and acceptance; the saved conversation holds working context.
-A terminal or editor window is a way to access that task. See the
-[task lifecycle](docs/workflow.md#task-continuity-and-closeout).
+**With an agent**
 
-Research existing applications, MCPs, packages, scripts and integrations before
-building. Reuse or configure a suitable tool, then verify its result. See
-[tools and integrations](docs/tools.md).
+1. [Fork](https://github.com/neekode/bons-ai/fork) and [clone](QUICK-SETUP.md#get-your-copy), or [download a ZIP](QUICK-SETUP.md#get-your-copy) for private work.
+2. [Review privacy](docs/tools.md#privacy-before-first-chat). [Start a CLI agent](QUICK-SETUP.md#start-a-cli-agent) at the root. Ask it to read `AGENTS.md`.
+3. In chat, use your project name in this [command](docs/workflow.md#session-requests).
 
-## Starter session commands
+```text
+init new root [your project name]
+```
 
-Start with `context`, `status`, `discover`, `check`, `advance` and `trim`.
-After the assistant reads AGENTS.md, try **`context for the Files example`**.
-These are conversational shortcuts, not terminal commands. The
-[reference](docs/workflow.md#session-requests) defines them and explains how to
-adapt this boilerplate as your workflow grows.
+The agent offers to [turn off optional analytics](docs/workspace.md#privacy-first),
+then asks about your goal, first task and limits. Cloud requests still reach your provider.
 
-## Why organize it this way?
+Try [`init new root Garden Club`](QUICK-SETUP.md#start-a-new-project).
+Use `context` to pick up where you left off, `advance` to take one step
+and `check` to review it.
 
-**Governance** is the working agreement in [AGENTS.md](AGENTS.md). Projects add
-their purpose, constraints and current work. Keep useful decisions and a short
-queue in their existing homes; update stale notes and promote recurring lessons.
+## Where to go next
 
-You choose priorities, set limits and accept results. The agent finds continuing
-work, checks current state, maintains its work home and prepares closeout. Start
-with one task. Use the [coaching prompt](docs/workflow.md#learn-by-checking) to
-understand a choice and verify it yourself.
+- [Take your project to another platform](docs/standard.md) or [check the map format](workspace.schema.json).
+- [Check what you need](docs/tools.md#what-you-need), [choose a CLI](docs/tools.md#cli-setup) or [use an API key](docs/tools.md#use-an-api-key).
+- [See what setup creates](docs/workspace.md#initialize) or [use an existing project](QUICK-SETUP.md#already-have-a-project).
+- [Try a two-visit exercise](examples/files/README.md#try-it-over-two-visits) with fictional files and no account.
+- [Find the right thread](docs/workflow.md#task-continuity-and-closeout) when you come back.
+- [Grow from one project](docs/workspace.md#grow-from-one-node) to [independent repositories](docs/workspace.md#independent-repositories).
+- [Make the workflow your own](docs/workflow.md#make-the-workflow-your-own) or [use it in a private project](docs/workflow.md#using-bons-ai-in-a-private-project).
 
-### Why use the command line?
+## Contributing
 
-A **CLI** (command-line interface) runs in a terminal and accepts chat prompts.
-It lets you shape your editor and terminal layout, work in project folders and
-combine assistants with local tools, MCPs and, where supported, scripts.
-See [Codex's examples](https://learn.chatgpt.com/docs/codex/cli).
+Found a confusing step, tried another CLI or fixed a broken example?
+Open an issue or send a small pull request. Include what you tried, what
+you expected and what happened. [Use fictional data](docs/workflow.md#share-a-reproducible-example)
+and leave private workspaces, credentials and chat logs out.
 
-Project rules and knowledge stay in readable files reusable across compatible
-assistants. Verify each assistant loads them; conversations stay with their tools.
+Contributions under the [MIT license](LICENSE) can also be used in private
+and commercial products. Share only material you have the right to contribute.
+Credit sources and keep required notices.
 
-## Examples
+To cite this work, credit the **bons-ai contributors** and include the
+[source](https://github.com/neekode/bons-ai) and revision you used.
+[How the format evolves](docs/standard.md#maintain-the-standard).
 
-| Project                                          | What you can do                                                                |
-| ------------------------------------------------ | ------------------------------------------------------------------------------ |
-| [Files](examples/files/README.md)                | Organize music or pictures through an inventory, proposal and verified trial   |
-| [Magic: The Gathering](examples/magic/README.md) | Research and review a Moxfield deck using existing deck and card-catalog tools |
-| [Automation](examples/automation/README.md)      | Research existing ways to coordinate devices across app ecosystems             |
-
-Pick an example and start with its prompt.
-
-[Workflow reference](docs/workflow.md) covers session requests, coordination and
-adding your projects.
-For a combined view in VS Code, open [workspace.code-workspace](workspace.code-workspace).
-
-> **Privacy & analytics:** AI tools may collect usage data; cloud models receive
-> prompts and selected context. See [privacy controls](docs/tools.md#privacy-before-first-chat)
-> for training opt-outs and Codex's `config.toml` settings to disable optional
-> analytics and diagnostic exports. Cloud processing still sends data off-device.
-
-v0 baseline · [Next revision draft](now.md) · [MIT license](LICENSE)
+[How to check a change](now.md#check-the-template) · [Examples](examples/README.md) ·
+[Building an interface](docs/tools.md#building-an-interface)

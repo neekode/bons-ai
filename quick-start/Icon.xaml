@@ -1,0 +1,8 @@
+<Viewbox xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation">
+  <Canvas Width="64" Height="64">
+    <Rectangle Width="64" Height="64" RadiusX="17" RadiusY="17" Fill="#202339"/>
+    <Path Fill="#97F4C3" Data="M 29,12 H 36 V 19 H 43 V 24 H 52 V 31 H 43 V 37 H 37 V 31 H 27 V 37 H 21 V 31 H 12 V 24 H 21 V 19 H 29 Z"/>
+    <Path Fill="#98D8B9" Data="M 29,31 H 35 V 40 H 42 V 46 H 22 V 40 H 29 Z"/>
+    <Path Fill="#C1ACFF" Data="M 16,46 H 48 V 51 H 43 V 54 H 21 V 51 H 16 Z"/>
+  </Canvas>
+</Viewbox>

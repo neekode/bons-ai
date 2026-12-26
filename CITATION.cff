@@ -1,0 +1,8 @@
+cff-version: "1.2.0"
+type: software
+title: "bons-ai"
+message: "When citing the workflow, credit the bons-ai contributors and identify the revision you used."
+authors:
+  - name: "bons-ai contributors"
+repository-code: "https://github.com/neekode/bons-ai"
+license: MIT

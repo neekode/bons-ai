@@ -1,0 +1,75 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "bons-ai workspace map v1",
+  "description": "Describes shared routes. Verify references and local files separately.",
+  "type": "object",
+  "required": ["id", "name", "roots", "places"],
+  "properties": {
+    "formatVersion": { "const": 1, "description": "Omission denotes the original v1 format." },
+    "id": { "$ref": "#/$defs/id" },
+    "name": { "$ref": "#/$defs/name" },
+    "roots": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/root" },
+      "contains": {
+        "type": "object",
+        "required": ["path"],
+        "properties": { "path": { "const": "." } }
+      },
+      "minContains": 1,
+      "maxContains": 1
+    },
+    "places": { "type": "array", "items": { "$ref": "#/$defs/place" } },
+    "agents": { "type": "array", "items": { "$ref": "#/$defs/agent" } }
+  },
+  "$defs": {
+    "id": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$" },
+    "name": { "type": "string", "pattern": "\\S" },
+    "path": {
+      "type": "string",
+      "description": "Forward-slash relative path. The checker also tests device names, spelling and local boundaries.",
+      "pattern": "^(?!(?:.*/)?(?:\\.{1,2}|\\.[gG][iI][tT])(?:/|$))(?!.*[ .](?:/|$))[^/<>:\"|?*\\\\\\u0000-\\u001f]+(?:/[^/<>:\"|?*\\\\\\u0000-\\u001f]+)*$"
+    },
+    "directory": { "anyOf": [{ "const": "." }, { "$ref": "#/$defs/path" }] },
+    "root": {
+      "type": "object",
+      "required": ["id"],
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "path": { "$ref": "#/$defs/directory" },
+        "optional": { "type": "boolean" }
+      }
+    },
+    "place": {
+      "type": "object",
+      "required": ["id", "name", "kind"],
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "name": { "$ref": "#/$defs/name" },
+        "kind": { "enum": ["sector", "zone", "node"] },
+        "parent": { "$ref": "#/$defs/id" },
+        "guide": { "$ref": "#/$defs/path" },
+        "root": { "$ref": "#/$defs/id" },
+        "path": { "$ref": "#/$defs/directory" },
+        "work": { "$ref": "#/$defs/path" }
+      },
+      "if": { "properties": { "kind": { "const": "node" } } },
+      "then": { "required": ["root", "path", "work"], "properties": { "guide": false } },
+      "else": {
+        "properties": { "root": false, "path": false, "work": false },
+        "if": { "properties": { "kind": { "const": "sector" } } },
+        "then": { "properties": { "parent": false } }
+      }
+    },
+    "agent": {
+      "type": "object",
+      "required": ["id", "name", "home"],
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "name": { "$ref": "#/$defs/name" },
+        "home": { "$ref": "#/$defs/id" },
+        "links": { "type": "array", "items": { "$ref": "#/$defs/id" }, "uniqueItems": true }
+      }
+    }
+  }
+}
